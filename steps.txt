@@ -1,0 +1,126 @@
+🚀 STEP 0 — Prerequisites (one-time from AWS console)
+
+Make sure you already did:
+
+✅ Created S3 bucket
+✅ Created IAM Role with s3:PutObject
+✅ Attached role to EC2
+
+
+🖥️ STEP 1 — Connect to EC2
+ssh ubuntu@<your-ec2-public-ip>
+
+(or ec2-user depending on AMI)
+
+📦 STEP 2 — Install Node.js
+sudo apt update
+sudo apt install -y nodejs npm
+
+Check:
+
+node -v
+npm -v
+
+
+📁 STEP 3 — Create Project
+mkdir cv-upload-app
+cd cv-upload-app
+npm init -y
+
+
+📥 STEP 4 — Install Dependencies
+npm install express multer @aws-sdk/client-s3
+
+
+📄 STEP 5 — Create HTML File
+nano index.html
+
+Paste:
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload CV</title>
+</head>
+<body>
+  <h2>Upload Your CV</h2>
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="cv" required />
+    <button type="submit">Upload</button>
+  </form>
+</body>
+</html>
+
+Save: CTRL + X → Y → ENTER
+
+
+⚙️ STEP 6 — Create Backend App
+nano app.js
+
+Paste:
+
+const express = require("express");
+const multer = require("multer");
+const fs = require("fs");
+const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
+
+const app = express();
+const upload = multer({ dest: "uploads/" });
+
+const s3 = new S3Client({ region: "ap-south-1" });
+
+app.get("/", (req, res) => {
+  res.sendFile(__dirname + "/index.html");
+});
+
+app.post("/upload", upload.single("cv"), async (req, res) => {
+  try {
+    const file = req.file;
+
+    const fileContent = fs.readFileSync(file.path);
+
+    const params = {
+      Bucket: "jai-devops-site-backup",   // change if needed
+      Key: `cv/${Date.now()}-${file.originalname}`,
+      Body: fileContent,
+      ContentType: file.mimetype
+    };
+
+    await s3.send(new PutObjectCommand(params));
+
+    fs.unlinkSync(file.path);
+
+    res.send("CV uploaded successfully 🚀");
+
+  } catch (err) {
+    console.error(err);
+    res.send("Upload failed ❌");
+  }
+});
+
+app.listen(3000, () => console.log("Server running on port 3000"));
+
+Save: CTRL + X → Y → ENTER
+
+
+▶️ STEP 7 — Run Application
+node app.js
+
+
+🌐 STEP 8 — Open in Browser
+http://<your-ec2-public-ip>:3000
+
+
+🔓 STEP 9 — Fix if site not opening
+
+Go to EC2 → Security Group → Add rule:
+
+Type: Custom TCP
+Port: 3000
+Source: 0.0.0.0/0
+
+
+📤 STEP 10 — Test Upload
+Upload a CV (PDF/DOCX)
+Go to S3 → check:
+cv/<timestamp>-filename.pdf
