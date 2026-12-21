@@ -26,11 +26,8 @@ npm -v
 📁 STEP 3 — Create Project
 
 git clone https://github.com/jaiswamy/app-to-s3.git 
+cd app-to-s3
 
-or
-
-mkdir cv-upload-app
-cd cv-upload-app
 npm init -y
 
 
@@ -38,83 +35,7 @@ npm init -y
 npm install express multer @aws-sdk/client-s3
 
 
-📄 STEP 5 — Create HTML File
-nano index.html
-
-Paste:
-
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Upload CV</title>
-</head>
-<body>
-  <h2>Upload Your CV</h2>
-  <form action="/upload" method="post" enctype="multipart/form-data">
-    <input type="file" name="cv" required />
-    <button type="submit">Upload</button>
-  </form>
-</body>
-</html>
-
-Save: CTRL + X → Y → ENTER
-
-
-⚙️ STEP 6 — Create Backend App
-nano app.js
-
-Paste:
-
-const express = require("express");
-const multer = require("multer");
-const fs = require("fs");
-const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3");
-
-const app = express();
-const upload = multer({ dest: "uploads/" });
-
-const s3 = new S3Client({ region: "ap-south-1" }); // make sure this matches your bucket's region
-
-app.get("/", (req, res) => {
-  res.sendFile(__dirname + "/index.html");
-});
-
-app.post("/upload", upload.single("cv"), async (req, res) => {
-  const file = req.file;
-
-  if (!file) {
-    return res.status(400).send("No file uploaded ❌");
-  }
-
-  try {
-    const fileContent = fs.readFileSync(file.path);
-
-    const params = {
-      Bucket: "jai-devops-site-backup", // change if needed
-      Key: `cv/${Date.now()}-${file.originalname}`,
-      Body: fileContent,
-      ContentType: file.mimetype
-    };
-
-    await s3.send(new PutObjectCommand(params));
-
-    res.send("CV uploaded successfully 🚀");
-  } catch (err) {
-    console.error(err);
-    res.status(500).send("Upload failed ❌");
-  } finally {
-    if (file && file.path && fs.existsSync(file.path)) {
-      fs.unlinkSync(file.path);
-    }
-  }
-});
-
-app.listen(3000, () => console.log("Server running on port 3000"));
-
-Save: CTRL + X → Y → ENTER
-
-
-▶️ STEP 7 — Run Application
+▶️ STEP 5 — Run Application
 pm2 start app.js --name cv-upload-app
 
 pm2 startup
@@ -125,7 +46,7 @@ pm2 save
 pm2 status
 
 
-🌐 STEP 8 — Open in Browser
+🌐 STEP 6 — Open in Browser
 http://<your-ec2-public-ip>:3000
 
 
