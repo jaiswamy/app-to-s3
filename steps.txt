@@ -24,6 +24,11 @@ npm -v
 
 
 📁 STEP 3 — Create Project
+
+git clone https://github.com/jaiswamy/app-to-s3.git 
+
+or
+
 mkdir cv-upload-app
 cd cv-upload-app
 npm init -y
