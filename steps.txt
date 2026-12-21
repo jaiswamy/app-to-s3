@@ -15,6 +15,7 @@ ssh ubuntu@<your-ec2-public-ip>
 📦 STEP 2 — Install Node.js
 sudo apt update
 sudo apt install -y nodejs npm
+sudo npm install -g pm2
 
 Check:
 
@@ -109,7 +110,14 @@ Save: CTRL + X → Y → ENTER
 
 
 ▶️ STEP 7 — Run Application
-node app.js
+pm2 start app.js --name cv-upload-app
+
+pm2 startup
+#(Run the exact command PM2 prints out in your terminal.)
+
+pm2 save
+
+pm2 status
 
 
 🌐 STEP 8 — Open in Browser
