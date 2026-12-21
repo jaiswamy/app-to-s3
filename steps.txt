@@ -30,6 +30,7 @@ cd app-to-s3
 
 npm init -y
 
+## NOTE: Replace you AWS Region & AWS S3 bucket name in app.js 
 
 📥 STEP 4 — Install Dependencies
 npm install express multer @aws-sdk/client-s3
