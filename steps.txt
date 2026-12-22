@@ -83,7 +83,11 @@ sudo wget https://github.com/go-acme/lego/releases/download/v5.10.3/lego_v5.10.3
 tar -xvzf lego_v5.10.3_linux_amd64.tar.gz
 
 ## get the Certificate:
-sudo ./lego run   --path /etc/lego   --email jaicswamy13@gmail.com   --domains mysugar.shop   --http
+sudo ./lego run \
+  --path /etc/lego \
+  --email jaicswamy13@gmail.com \
+  --domains mysugar.shop \
+  --http
 
 sudo ls -l /etc/lego/certificates/
 
