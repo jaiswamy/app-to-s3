@@ -77,7 +77,7 @@ cv/<timestamp>-filename.pdf
  
 ######################## FOLLOW THE BELOW STEPS FOR HTTPS SETUP #######################
 
-Step 11: Lego SSL Certificate setup
+📁 Step 11: Lego SSL Certificate setup
 
 sudo wget https://github.com/go-acme/lego/releases/download/v5.10.3/lego_v5.10.3_linux_amd64.tar.gz
 tar -xvzf lego_v5.10.3_linux_amd64.tar.gz
@@ -85,7 +85,10 @@ tar -xvzf lego_v5.10.3_linux_amd64.tar.gz
 ## get the Certificate:
 sudo ./lego run   --path /etc/lego   --email jaicswamy13@gmail.com   --domains mysugar.shop   --http
 
-Step12: Replace new_nginx.cong with old nginx.conf
+sudo ls -l /etc/lego/certificates/
+
+
+📁 Step12: Replace new_nginx.cong with old nginx.conf
 
 sudo cp new_nginx.conf /etc/nginx/sites-available/default
 
