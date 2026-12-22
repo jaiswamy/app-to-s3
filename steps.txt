@@ -16,16 +16,23 @@ ssh ubuntu@<your-ec2-public-ip>
 sudo apt update
 sudo apt install -y nodejs npm
 sudo npm install -g pm2
+sudo apt install nginx
 
 Check:
 
 node -v
 npm -v
 
+📁 STEP 3 - Nginx Setup
+git clone https://github.com/jaiswamy/app-to-s3.git
+cd app-to-s3
 
-📁 STEP 3 — Create Project
+cp index.html /usr/www/html/
+cp nginx.conf /etc/sites-enabled/default
 
-git clone https://github.com/jaiswamy/app-to-s3.git 
+
+📁 STEP 4 — Create Project
+
 cd app-to-s3
 
 npm init -y
